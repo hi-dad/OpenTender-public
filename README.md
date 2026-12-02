@@ -62,12 +62,19 @@ The **first export** checks every notice published since Feb 2025 to find yours,
 takes about 20–40 minutes. After that, exports only fetch new notices and take seconds.
 A short date range is a quick way to try it out.
 
+## Updates
+
+When a new version comes out, OpenTender shows a small **"new version available"** banner
+with a **Download** button. Download it, unzip it and replace the old app. Your PPONs and
+settings are kept. The app never updates itself.
+
 ## Privacy
 
 Everything stays on your computer. Your PPONs, settings and downloaded data are kept in
 your user profile (`%LOCALAPPDATA%\OpenTender` on Windows,
-`~/Library/Application Support/OpenTender` on Mac). The only internet traffic goes to the
-public Find a Tender API, asking for the notices published between two dates.
+`~/Library/Application Support/OpenTender` on Mac). The only internet traffic is to the
+public Find a Tender API, asking for the notices published between two dates, and a
+check of this page for the latest version number.
 
 ---
 
