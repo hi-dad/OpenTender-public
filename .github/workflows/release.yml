@@ -1,0 +1,26 @@
+name: Publish downloads
+on:
+  push:
+    branches: [main]
+    paths: ["downloads/**", "VERSION"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create release from the files in downloads/
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          v="v$(cat VERSION)"
+          gh release delete "$v" --yes --cleanup-tag || true
+          gh release create "$v" downloads/*.zip --latest \
+            --title "OpenTender $(cat VERSION)" \
+            --notes "**Windows:** download OpenTender-Windows.zip, unzip, double-click OpenTender.exe.
+          **Mac:** download OpenTender-Mac.zip, unzip, right-click OpenTender.app and choose Open.
+
+          See the README for details." \
+            --target "${{ github.sha }}"
